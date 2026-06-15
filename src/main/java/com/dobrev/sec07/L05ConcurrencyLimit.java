@@ -9,7 +9,7 @@ import java.util.concurrent.Executors;
 @Slf4j
 public class L05ConcurrencyLimit {
     public static void main(String[] args) {
-        execute(Executors.newFixedThreadPool(3), 20);
+        execute(Executors.newFixedThreadPool(5), 20);
     }
 
     private static void execute(ExecutorService executor, int taskCount) {
