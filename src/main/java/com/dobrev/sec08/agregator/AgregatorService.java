@@ -12,14 +12,14 @@ public class AgregatorService {
 
     private final ExecutorService executorService;
 
-    public CompletableFuture<ProductDto> getProduct(int id) {
+    public ProductDto getProduct(int id) {
         var product = CompletableFuture.supplyAsync(() -> Client.getProduct(id), executorService)
                 .exceptionally(ex -> "product not found ");
         var rating = CompletableFuture.supplyAsync(() -> Client.getRating(id),  executorService)
                 .exceptionally(ex -> -1)
-                .orTimeout(750, TimeUnit.MILLISECONDS)
+                .orTimeout(1250, TimeUnit.MILLISECONDS)
                 .exceptionally(ex -> -2);
 
-        return product.thenCombine(rating, (p, r) -> new ProductDto(id, p, r));
+        return new ProductDto(id, product.join(), rating.join());
     }
 }

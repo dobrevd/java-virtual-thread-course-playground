@@ -14,8 +14,8 @@ public class L05AggregatorDemo {
         var executor = Executors.newVirtualThreadPerTaskExecutor();
         var aggregator = new AgregatorService(executor);
 
-        log.info("product: {}", aggregator.getProduct(1)
-                .thenAccept(dto -> log.info("product: {}", dto)));
+//        log.info("product: {}", aggregator.getProduct(1)
+//                .thenAccept(dto -> log.info("product: {}", dto)));
 
         CommonUtils.sleep(Duration.ofSeconds(2));
 

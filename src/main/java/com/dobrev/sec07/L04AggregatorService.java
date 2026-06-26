@@ -26,7 +26,7 @@ public class L04AggregatorService {
         log.info("product-1: {}", aggregator.getProduct(1));
     }
 
-    private static ProductDto toDto(Future<ProductDto> future) {
+    public static ProductDto toDto(Future<ProductDto> future) {
         try {
             return future.get();
         } catch (Exception e) {
