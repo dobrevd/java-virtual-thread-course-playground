@@ -12,8 +12,7 @@ public class L07DocumentAccessWithScopedValue {
     private static final DocumentController documentController = new DocumentController(SecurityContextHolder::getContext);
 
     public static void main(String[] args) {
-        Thread.ofVirtual().name("admin").start(() -> documentAccessWorkFlow(1, "password"));
-        Thread.ofVirtual().name("editor").start(() -> documentAccessWorkFlow(2, "password"));
+        documentAccessWorkFlow(3, "password");
 
         CommonUtils.sleep(Duration.ofSeconds(1));
     }
@@ -21,8 +20,10 @@ public class L07DocumentAccessWithScopedValue {
     private static void documentAccessWorkFlow(Integer userId, String password) {
         AuthenticationService.loginAndExecute(userId, password, () -> {
             documentController.read();
-            documentController.edit();
-            documentController.delete();
+            AuthenticationService.runAsAdmin(() -> {
+                documentController.edit();
+                documentController.delete();
+            });
         });
     }
 }

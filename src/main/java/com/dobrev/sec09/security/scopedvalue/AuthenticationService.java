@@ -26,4 +26,16 @@ public class AuthenticationService {
 
     }
 
+    public static void runAsAdmin(Runnable runnable) {
+        var securityContext = SecurityContextHolder.getScopedValue()
+                .orElseThrow(() -> new SecurityException("User must login"));
+
+        var elevatedContext= new SecurityContext(securityContext.userId(), UserRole.ADMIN);
+
+        ScopedValue.where(SecurityContextHolder.getScopedValue(), elevatedContext)
+                .run(runnable);
+
+
+    }
+
 }
